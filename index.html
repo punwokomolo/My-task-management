@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Task Management System
+    </title>
+</head>
+
+<body>
+<div class="tabs" id="tabs" style="display: none;">
+    <button class="btn active" data-tab="tasks">
+        <i class="fas fa-tasks"></i> My Tasks
+    </button>
+    <button class="btn" data-tab="dashboard">
+        <i class="fas fa-chart-line"></i> Dashboard
+    </button>
+    <button class="btn" data-tab="reminders">
+        <i class="fas fa-bell"></i> Reminders
+    </button>
+</div>
+
+    <div id="section" class="container">
+        <div class="box">
+            <h2 id="tittle">Login</h2>
+            <div id="login-from">
+                <input type="email" id="email" placeholder="Email" class="input">
+                <input type="password" id="password" placeholder="Password" class="input">
+                <button id="login-btn">Login</button>
+                <p class="switch">Don't have an account? <a href="#">Sign up</a></p>
+            </div>
+            <div id="register-form" style="display: none;">
+                <input type="text" id="name" placeholder="Name" class="input">
+                <input type="email" id="reg-email" placeholder="Email" class="input">
+                <input type="password" id="reg-password" placeholder="Password" class="input">
+                <button id="register-btn">Register</button>
+                <p class="switch">Already have an account? <a href="#">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" style="display: none;">
+        <div class="user-header">
+            <span id="user-name"></span>
+            <button id="btn" class="btn"><i class="fas fa-sign-out-alt"></i>Logout</button>
+        </div>
+
+
+
+        <h1 class="title">
+            Task Management System
+        </h1>
+        <div class="todo-list">
+            <div class="list-head">
+                <input type="text" class="entered-list" placeholder="Task title...">
+                <input type="datetime-local" id="task-deadline" class="deadline-input">
+                <button class="add-list">Add Task</button>
+            </div>
+            <div class="filter-controls">
+                <button class="btn active" data-filter="all">All</button>
+                <button class="btn" data-filter="pending">Pending</button>
+                <button class="btn" data-filter="completed">Completed</button>
+                <button class="btn" data-filter="expired">Expired</button>
+                <select id="sort-tasks" class="sort-select">
+                    <option value="date-asc">Due Date (Earliest First)</option>
+                    <option value="date-desc">Due Date (Latest First)</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                </select>
+            </div>
+            <div class="tasks">
+
+            </div>
+        </div>
+
+        <div id="dashboard-view" style="display: none;">
+    <div class="container">
+        <div class="card">
+            <div class="icon"><i class="fas fa-list"></i></div>
+            <div class="info">
+                <h3 id="total-tasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+        </div>
+        <div class="card pending">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div class="info">
+                <h3 id="pending-tasks">0</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+        <div class="card completed">
+            <div class="icon"><i class="fas fa-check"></i></div>
+            <div class="info">
+                <h3 id="completed-tasks">0</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+        <div class="card expired">
+            <div class="icon"><i class="fas fa-hourglass"></i></div>
+            <div class="info">
+                <h3 id="expired-tasks">0</h3>
+                <p>Expired</p>
+            </div>
+        </div>
+    </div>
+    <div class="progress-section">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar">0%</div>
+        </div>
+    </div>
+    <div class="upcoming-section">
+        <h3> Upcoming Tasks</h3>
+        <div id="upcoming-tasks"></div>
+    </div>
+</div>
+
+<!-- REMINDERS VIEW -->
+<div id="reminders-view" style="display: none;">
+    <div class="reminders-container">
+        <div class="email-log-section">
+            <h3>Email Reminders</h3>
+            <div id="email-log-list"></div>
+        </div>
+        <div class="alarm-settings">
+            <h3>Alarm Settings</h3>
+            <label><input type="checkbox" id="sound-alarm" checked> Sound Alarm</label>
+            <label><input type="checkbox" id="browser-notifications" checked> Browser Notifications</label>
+        </div>
+    </div>
+</div>
+    </div>    
+        <script src="./App.js"></script>
+</body>
+
+</html>

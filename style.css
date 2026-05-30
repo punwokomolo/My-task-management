@@ -1,0 +1,597 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #a08cb4 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* ========== AUTHENTICATION STYLES ========== */
+#section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #163ce6 0%, #764ba2 100%);
+    z-index: 1000;
+}
+
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 400px;
+    max-width: 90%;
+}
+
+.box h2 {
+    color: rgb(8, 6, 133);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input:focus {
+    border-color: rgb(8, 6, 133);
+}
+
+#login-btn, #register-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgb(8, 6, 133);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s;
+}
+
+#login-btn:hover, #register-btn:hover {
+    transform: translateY(-2px);
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+}
+
+.switch a {
+    color: rgb(8, 6, 133);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ========== MAIN APP ========== */
+#main-app {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* User Header */
+.user-header {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+#user-name {
+    color: rgb(8, 6, 133);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#btn {
+    background: rgb(8, 6, 133);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+#btn:hover {
+    opacity: 0.8;
+}
+
+/* Tabs Navigation */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tabs .btn {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    color: #666;
+}
+
+.tabs .btn i {
+    margin-right: 8px;
+}
+
+.tabs .btn.active {
+    background: rgb(8, 6, 133);
+    color: white;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Todo List Container */
+.todo-list, #dashboard-view, #reminders-view {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Add Task Section */
+.list-head {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.entered-list {
+    flex: 2;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.entered-list:focus {
+    border-color: rgb(8, 6, 133);
+}
+
+.deadline-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.deadline-input:focus {
+    border-color: rgb(8, 6, 133);
+}
+
+.add-list {
+    padding: 12px 25px;
+    background: rgb(8, 6, 133);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.add-list:hover {
+    transform: translateY(-2px);
+}
+
+/* Filter Controls */
+.filter-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-controls .btn {
+    padding: 8px 18px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.filter-controls .btn.active {
+    background: rgb(8, 6, 133);
+    color: white;
+}
+
+.sort-select {
+    padding: 8px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    font-size: 13px;
+    outline: none;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+/* Tasks Container */
+.tasks {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Individual Task Item */
+.item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+    border-left: 4px solid rgb(8, 6, 133);
+}
+
+.item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item.completed {
+    opacity: 0.6;
+    border-left-color: #27ae60;
+}
+
+.item p {
+    font-size: 15px;
+    color: #333;
+    flex: 1;
+    margin: 0;
+}
+
+.item.completed p {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.item .item-btn {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.task-countdown {
+    font-size: 12px;
+    color: #e67e22;
+    font-weight: 500;
+}
+
+.item .item-btn i {
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.item .item-btn i:hover {
+    transform: scale(1.1);
+}
+
+.item .item-btn .toggle {
+    color: #27ae60;
+}
+
+.item .item-btn .edit {
+    color: rgb(8, 6, 133);
+}
+
+.item .item-btn .fa-xmark {
+    color: #e74c3c;
+}
+
+/* Dashboard Stats */
+#dashboard-view .container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.card .info h3 {
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.card .info p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.card.pending {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.card.completed {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.card.expired {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+/* Progress Bar */
+.progress-section {
+    margin-bottom: 25px;
+}
+
+.progress-bar-container {
+    background: #e0e0e0;
+    border-radius: 25px;
+    overflow: hidden;
+    height: 30px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, rgb(8, 6, 133), #667eea);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    transition: width 0.5s;
+}
+
+/* Upcoming Tasks */
+.upcoming-section {
+    margin-top: 20px;
+}
+
+.upcoming-section h3 {
+    color: rgb(8, 6, 133);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.upcoming-item {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 3px solid rgb(8, 6, 133);
+}
+
+.upcoming-info strong {
+    display: block;
+    color: #333;
+    font-size: 14px;
+}
+
+.upcoming-info small {
+    color: #666;
+    font-size: 11px;
+}
+
+/* Reminders */
+.reminders-container {
+    display: grid;
+    gap: 20px;
+}
+
+.email-log-section, .alarm-settings {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.email-log-section h3, .alarm-settings h3 {
+    color: rgb(8, 6, 133);
+    margin-bottom: 15px;
+}
+
+.email-log-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.email-log-item {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.log-icon {
+    width: 35px;
+    height: 35px;
+    background: rgb(8, 6, 133);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.log-details strong {
+    display: block;
+    font-size: 14px;
+    color: #333;
+}
+
+.log-details small {
+    font-size: 11px;
+    color: #666;
+}
+
+.alarm-settings label {
+    display: block;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.alarm-settings input {
+    margin-right: 10px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 50px;
+    margin-bottom: 15px;
+    color: #ddd;
+}
+
+/* Notifications */
+.floating-alarm, .reminder-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #e74c3c;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.reminder-notification {
+    background: rgb(8, 6, 133);
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(8, 6, 133);
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+    
+    .list-head {
+        flex-direction: column;
+    }
+    
+    .entered-list, .deadline-input, .add-list {
+        width: 100%;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+    }
+    
+    .sort-select {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    #dashboard-view .container {
+        grid-template-columns: 1fr;
+    }
+    
+    .tabs .btn {
+        font-size: 12px;
+        padding: 10px;
+    }
+    
+    .tabs .btn i {
+        margin-right: 5px;
+    }
+}
